@@ -1,0 +1,27 @@
+﻿CREATE TABLE [BR].[Caris_Specimen] (
+    [AccessionID]                                     VARCHAR (200) NULL,
+    [LoadDtm]                                         DATE          NULL,
+    [tumorSpecimenInformation_specimenID]             VARCHAR (MAX) NULL,
+    [tumorSpecimenInformation_specimenType]           VARCHAR (MAX) NULL,
+    [tumorSpecimenInformation_specimenAccessionID]    VARCHAR (MAX) NULL,
+    [tumorSpecimenInformation_specimenSite]           VARCHAR (MAX) NULL,
+    [tumorSpecimenInformation_specimenSiteType]       VARCHAR (MAX) NULL,
+    [tumorSpecimenInformation_patientAgeatCollection] VARCHAR (MAX) NULL,
+    [tumorSpecimenInformation_specimenCollectionDate] VARCHAR (MAX) NULL,
+    [tumorSpecimenInformation_specimenReceivedDate]   VARCHAR (MAX) NULL,
+    [LB_specimenID]                                   VARCHAR (MAX) NULL,
+    [LB_specimenType]                                 VARCHAR (MAX) NULL,
+    [LB_specimenAccessionID]                          VARCHAR (MAX) NULL,
+    [LB_specimenSite]                                 VARCHAR (MAX) NULL,
+    [LB_specimenCollectionDate]                       VARCHAR (MAX) NULL,
+    [LB_specimenReceivedDate]                         VARCHAR (MAX) NULL,
+    [Tumor_specimenID]                                VARCHAR (MAX) NULL,
+    [Tumor_specimenType]                              VARCHAR (MAX) NULL,
+    [Tumor_specimenAccessionID]                       VARCHAR (MAX) NULL,
+    [Tumor_specimenSite]                              VARCHAR (MAX) NULL,
+    [Tumor_specimenSiteType]                          VARCHAR (MAX) NULL,
+    [Tumor_patientAgeatCollection]                    VARCHAR (MAX) NULL,
+    [Tumor_specimenCollectionDate]                    VARCHAR (MAX) NULL,
+    [Tumor_specimenReceivedDate]                      VARCHAR (MAX) NULL
+);
+

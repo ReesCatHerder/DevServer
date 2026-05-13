@@ -1,0 +1,8 @@
+﻿CREATE TABLE [SI].[ONT_Patient] (
+    [ID]          NUMERIC (18)  NOT NULL,
+    [CREATEDDATE] DATETIME      NULL,
+    [DOB]         DATETIME      NULL,
+    [DATEOFDEATH] DATETIME      NULL,
+    [PRIMARYID]   VARCHAR (255) NULL
+);
+

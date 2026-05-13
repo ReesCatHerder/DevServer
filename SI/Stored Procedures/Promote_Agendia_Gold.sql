@@ -1,0 +1,105 @@
+﻿
+CREATE procedure [SI].[Promote_Agendia_Gold]  as
+BEGIN
+
+Delete from Combined_LabBiomarker_data where LabTestDataID like 'Agendia%'
+Insert into Combined_LabBiomarker_data
+	Select Distinct
+	ReferenceLab + '-' + AccessionNumber + '-' + Coalesce(CONVERT(VARCHAR(10),cast(approveorreportdate_txopm as date),112),'99999999') + '-'+ PatientKey as LabTestDataID,
+	Biomarker,
+	Biomarker_HUGO_txopm,
+	RawResult,
+	RawResult_txopm,
+	RawResult_Viz_txopm,
+	DNAAlteration,
+	DNAAlteration_txopm,
+	ProteinAlteration,
+	ProteinAlteration_3LC_txopm,
+	ProteinAlteration_1LC_txopm,
+	ClinicalSignificance,
+	ClinicalTier,
+	ClinicalTier_LOE,
+	ClinicalSignificance_txopm,
+	ClinicalTier_txopm,
+	Interpretation,
+	VariantType,
+	VariantType_txopm,
+	VariantDescription,
+	VariantDescription_txopm,
+	ReadDepth,
+	VariantAllele,
+	StartPositon_txopm,
+	StopPosition_txopm,
+	ReferenceAllele,
+	VariantAllele,
+	Position,
+	Exon,
+	TMB_Tumor_Fraction,
+	TMB_Change_Per_MB,
+	MSI_Protein_Change,
+	IHC_PositiveSCore,
+	Case when IHC_TumorPurportionScore = '' then NULL ELSE IHC_TumorPurportionScore END,
+	Case when IHC_PercentImmuneCellStaining = '' then NULL ELSE IHC_PercentImmuneCellStaining END,
+	Case when IHC_PercentTumorCellStaining = '' then NULL ELSE IHC_PercentTumorCellStaining END, 
+	AdditionalTestResult_1_Measure,
+	AdditionalTestResult_1_Value,
+	AdditionalTestResult_2_Measure,
+	AdditionalTestResult_2_Value,
+	AdditionalTestResult_3_Measure,
+	AdditionalTestResult_3_Value,
+	AdditionalTestResult_4_Measure,
+	AdditionalTestResult_4_Value,
+	AdditionalTestResult_5_Measure,
+	AdditionalTestResult_5_Value,
+	AdditionalTestResult_6_Measure,
+	AdditionalTestResult_6_Value,
+	AdditionalTestResult_7_Measure,
+	AdditionalTestResult_7_Value,
+	Chromosome,
+	ReferenceGenome,
+	VariantOrigin,
+	Transcript_ID
+	from si.MDW_Std_Agendia
+
+Delete from Combined_LabTestLevel_data where LabTestDataID like 'Agendia%'
+Insert into Combined_LabTestLevel_data
+SELECT DISTINCT 
+ReferenceLab + '-' + AccessionNumber_TXO + '-' + Coalesce(CONVERT(VARCHAR(10),cast(approveorreportdate_txopm as date),112),'99999999') + '-'+ PatientKey as LabTestDataID,
+ReferenceLab,
+InputFile,
+AccessionNumber_Txo,
+ReportType,
+OrderDate,
+OrderDate_Txopm,
+CollectionDate_Tumor,
+ReceiveDate_Tumor,
+ApproveDate,
+ReportDate,
+ApproveOrReportDate_txopm,
+MDW_PatID,
+PatientKey,
+CancerType_txopm,
+PanelName,
+TestName,
+Methodology,
+Technology,
+Technology_txopm,
+SpecimenSite_Normal,
+SpecimenSite_tumor,
+SpecimenType_Normal,
+SpecimenType_tumor,
+SpecimenID_Normal,
+SpecimenID_tumor,
+OrderingPhysicianNPI,
+ReferringPhysicianNPI,
+LocationIKM,
+BenefitDrugs,
+LackOfBenefitDrugs,
+Staging_File_name
+from si.MDW_Std_Agendia
+END
+
+
+
+ 
+

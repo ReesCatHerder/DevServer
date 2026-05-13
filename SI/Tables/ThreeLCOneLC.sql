@@ -1,0 +1,5 @@
+﻿CREATE TABLE [SI].[ThreeLCOneLC] (
+    [ThreeLC] VARCHAR (1000) NULL,
+    [OneLC]   VARCHAR (1000) NULL
+);
+

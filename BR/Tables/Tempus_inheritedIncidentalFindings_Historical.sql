@@ -1,0 +1,27 @@
+﻿CREATE TABLE [BR].[Tempus_inheritedIncidentalFindings_Historical] (
+    [Filename]             VARCHAR (MAX) NULL,
+    [order_accessionId]    VARCHAR (MAX) NULL,
+    [note]                 VARCHAR (MAX) NULL,
+    [alt]                  VARCHAR (MAX) NULL,
+    [ref]                  VARCHAR (MAX) NULL,
+    [chromosome]           VARCHAR (MAX) NULL,
+    [pos]                  VARCHAR (MAX) NULL,
+    [entrezId]             VARCHAR (MAX) NULL,
+    [gene]                 VARCHAR (MAX) NULL,
+    [geneDescription]      VARCHAR (MAX) NULL,
+    [hgncId]               VARCHAR (MAX) NULL,
+    [transcript]           VARCHAR (MAX) NULL,
+    [mutationEffect]       VARCHAR (MAX) NULL,
+    [clinicalSignificance] VARCHAR (MAX) NULL,
+    [disease]              VARCHAR (MAX) NULL,
+    [display]              VARCHAR (MAX) NULL,
+    [variantDescription]   VARCHAR (MAX) NULL,
+    [coverage]             VARCHAR (MAX) NULL,
+    [allelicFraction]      VARCHAR (MAX) NULL,
+    [hgvs.c]               VARCHAR (MAX) NULL,
+    [hgvs.p]               VARCHAR (MAX) NULL,
+    [hgvs.pfull]           VARCHAR (MAX) NULL,
+    [ingested_at]          VARCHAR (MAX) NULL,
+    [schemaVersion]        VARCHAR (MAX) NULL
+);
+

@@ -1,0 +1,28 @@
+﻿CREATE TABLE [BR].[Natera_Manifest] (
+    [casebundling id]        VARCHAR (5000) NULL,
+    [patient id]             VARCHAR (5000) NULL,
+    [casefile id]            VARCHAR (5000) NULL,
+    [product]                VARCHAR (5000) NULL,
+    [cancer type]            VARCHAR (5000) NULL,
+    [cancer subtype]         VARCHAR (5000) NULL,
+    [cancer stage]           VARCHAR (5000) NULL,
+    [plasma collection date] VARCHAR (5000) NULL,
+    [result date]            VARCHAR (5000) NULL,
+    [result code]            VARCHAR (5000) NULL,
+    [mtm ml]                 VARCHAR (5000) NULL,
+    [patient first name]     VARCHAR (5000) NULL,
+    [patient last name]      VARCHAR (5000) NULL,
+    [biological sex]         VARCHAR (5000) NULL,
+    [date of birth]          VARCHAR (5000) NULL,
+    [provider first name]    VARCHAR (5000) NULL,
+    [provider last name]     VARCHAR (5000) NULL,
+    [physician npi]          VARCHAR (5000) NULL,
+    [clinic name]            VARCHAR (5000) NULL,
+    [clinic city]            VARCHAR (5000) NULL,
+    [clinic state]           VARCHAR (5000) NULL,
+    [clinic id]              VARCHAR (5000) NULL,
+    [date of surgery]        VARCHAR (5000) NULL,
+    [mrn]                    VARCHAR (5000) NULL,
+    [third_party_patient_id] VARCHAR (5000) NULL
+);
+

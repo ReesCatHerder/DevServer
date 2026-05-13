@@ -1,0 +1,26 @@
+﻿CREATE TABLE [BR].[GreatDB_RelativeDisease] (
+    [apptId]                  VARCHAR (5000) NULL,
+    [relativeID]              VARCHAR (5000) NULL,
+    [instanceID]              VARCHAR (5000) NULL,
+    [bloodline]               VARCHAR (5000) NULL,
+    [relationship]            VARCHAR (5000) NULL,
+    [gender]                  VARCHAR (5000) NULL,
+    [age]                     VARCHAR (5000) NULL,
+    [ageStatus]               VARCHAR (5000) NULL,
+    [relativeComments]        VARCHAR (5000) NULL,
+    [disease]                 VARCHAR (5000) NULL,
+    [ageDiagnosis]            VARCHAR (5000) NULL,
+    [diseaseComments]         VARCHAR (5000) NULL,
+    [diagnosisMonth]          VARCHAR (5000) NULL,
+    [diagnosisYear]           VARCHAR (5000) NULL,
+    [msiResults]              VARCHAR (5000) NULL,
+    [location]                VARCHAR (5000) NULL,
+    [immunohistochemistry]    VARCHAR (5000) NULL,
+    [MLH1PromoterMethylation] VARCHAR (5000) NULL,
+    [BRAFV600E]               VARCHAR (5000) NULL,
+    [PMS2Absent]              VARCHAR (5000) NULL,
+    [MSH2Absent]              VARCHAR (5000) NULL,
+    [MSH6Absent]              VARCHAR (5000) NULL,
+    [MLH1Absent]              VARCHAR (5000) NULL
+);
+

@@ -1,0 +1,25 @@
+﻿CREATE TABLE [BR].[MDW_Combined_File_Stats] (
+    [source]                          NVARCHAR (100) NULL,
+    [filetype]                        NVARCHAR (50)  NULL,
+    [sourcepath]                      NVARCHAR (MAX) NULL,
+    [processedpath]                   NVARCHAR (MAX) NULL,
+    [archivepath]                     NVARCHAR (MAX) NULL,
+    [targeted_table]                  NVARCHAR (500) NULL,
+    [received_filecount]              INT            NULL,
+    [received_distinctfilecount]      INT            NULL,
+    [sql_recordcount_weekly]          INT            NULL,
+    [sql_distinctfilecount_weekly]    INT            NULL,
+    [sql_recordcount_prev_week]       INT            NULL,
+    [sql_distinctfilecount_prev_week] INT            NULL,
+    [record_count_change]             INT            NULL,
+    [file_count_change]               INT            NULL,
+    [patient_count_ytd]               INT            NULL,
+    [record_count_ytd]                INT            NULL,
+    [processed_file_count_ytd]        INT            NULL,
+    [archive_file_count]              INT            NULL,
+    [empty_file_count]                INT            NULL,
+    [fromdate]                        DATE           NULL,
+    [todate]                          DATE           NULL,
+    [load_date]                       DATETIME       DEFAULT (getdate()) NULL
+);
+

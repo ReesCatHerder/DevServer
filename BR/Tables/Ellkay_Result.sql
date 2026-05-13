@@ -1,0 +1,28 @@
+﻿CREATE TABLE [BR].[Ellkay_Result] (
+    [ResultID]     BIGINT        NULL,
+    [PatientID]    BIGINT        NULL,
+    [LabReportID]  BIGINT        NULL,
+    [RptPatientID] BIGINT        NULL,
+    [DeptID]       INT           NULL,
+    [RptTestID]    INT           NULL,
+    [PerfLabCode]  VARCHAR (10)  NULL,
+    [Pos]          INT           NULL,
+    [Value]        VARCHAR (255) NULL,
+    [AbnormalFlag] BIT           NULL,
+    [Units]        VARCHAR (20)  NULL,
+    [Abnormal]     VARCHAR (20)  NULL,
+    [Range]        VARCHAR (60)  NULL,
+    [PanicFlag]    BIT           NULL,
+    [CommentFlag]  BIT           NULL,
+    [Status]       VARCHAR (10)  NULL,
+    [CreatedDate]  DATETIME      NULL,
+    [CreatedBy]    VARCHAR (50)  NULL,
+    [UpdatedDate]  DATETIME      NULL,
+    [UpdatedBy]    VARCHAR (50)  NULL,
+    [Deleted]      BIT           NULL,
+    [ResultDt]     DATETIME      NULL,
+    [ValueType]    VARCHAR (50)  NULL,
+    [PerfLabID]    INT           NULL,
+    [ETL_date]     DATETIME      NOT NULL
+);
+

@@ -1,0 +1,47 @@
+﻿-- =============================================
+-- Author:		<Author,,Name>
+-- Create date: <Create Date, ,>
+-- Description:	<Description, ,>
+-- =============================================
+CREATE FUNCTION [SI].[Gen1LC]
+(
+	-- Add the parameters for the function here
+	@ProtAlt varchar(100)
+)
+RETURNS varchar(100)
+AS
+BEGIN
+	-- Declare the return variable here
+	DECLARE @RetCode varchar(100)
+	Declare @prot1 as varchar(3) --Only used when 3LC is passed
+	Declare @prot2 as varchar(3) --Only used when 3LC is passed
+	Declare @prot1Ret as varchar(1) --Only used when 3LC is passed
+	Declare @prot2Ret as varchar(1) --Only used when 3LC is passed
+	Declare @Chromo as numeric (10,0) --Only used when 3LC is passed
+	Declare @AddOn as Varchar(50) --Only used when 3LC is passed
+	Declare @Done as Varchar (1)
+
+
+	SET @RetCode = Case when @ProtAlt like 'p.%' then @ProtAlt else concat('p.',@ProtAlt) End 
+	SET @RetCode = CASE when ISNUMERIC(SUBSTRING(@RetCode,4,1))=1 Then @RetCode end -- Already in 3LC format
+	SET @Done = CASE when ISNUMERIC(SUBSTRING(@RetCode,4,1))=1 Then 'Y' Else 'N' end --Bypass rest of logic
+
+	Set @prot1 =CASE WHEN @Done = 'N' Then Substring(@RetCode,3,3) End   --Transform 3LC to 1LC
+	Set	@prot2 =Case WHEN @Done = 'N' and @RetCode like '%fs*%' Then Substring(@RetCode,CharIndex('fs*',@Retcode)-1,3)
+					 WHEN @Done = 'N' and @RetCode like '%fs%' Then Substring(@RetCode,CharIndex('fs',@RetCode)-1,3)
+					 WHEN @Done = 'N' and @RetCode like '%*%' Then Substring(@RetCode,CharIndex('*',@RetCode)-1,3) END
+     Set @Chromo =Case WHEN @Done = 'N' and @RetCode like '%fs*%' Then Substring(@RetCode,4,CharIndex('fs*',@Retcode)-5)
+					 WHEN @Done = 'N' and @RetCode like '%fs%' Then Substring(@RetCode,4,CharIndex('fs',@Retcode)-5)
+					 WHEN @Done = 'N' and @RetCode like '%*%' Then Substring(@RetCode,4,CharIndex('*',@Retcode)-5) END 
+	 Set @AddOn = Case WHEN @Done = 'N' and @RetCode like '%fs*%' Then Right(@RetCode,(LEN(@RetCode)-CharIndex('fs*',@Retcode))-1)
+					 WHEN @Done = 'N' and @RetCode like '%fs%' Then Right(@RetCode,(LEN(@RetCode)-CharIndex('fs',@Retcode))-1)
+					 WHEN @Done = 'N' and @RetCode like '%*%' Then Right(@RetCode,(LEN(@RetCode)-CharIndex('*',@Retcode))-1) END 
+	
+	Set @prot1Ret = (Select OneLC From si.ThreeLCOneLC where ThreeLC = @prot1)
+	Set @Prot2Ret = (Select OneLC from si.ThreeLCOneLC where ThreeLC = @prot2)
+
+	SET @RetCode = Case when @Done = 'N' THEN @Prot1Ret + @Chromo + @prot2Ret + Coalesce(@addon,'') End		
+	-- Return the result of the function
+	RETURN @RetCode
+
+END

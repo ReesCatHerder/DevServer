@@ -1,0 +1,25 @@
+﻿CREATE TABLE [BR].[Tempus_specimens_3_4] (
+    [Filename]                             NVARCHAR (255) NULL,
+    [schemaVersion]                        NVARCHAR (50)  NULL,
+    [order_accessionId]                    NVARCHAR (255) NULL,
+    [specimen_collectionDate]              NVARCHAR (50)  NULL,
+    [specimen_contentsReceivedLabel]       NVARCHAR (255) NULL,
+    [specimen_diagnosis]                   NVARCHAR (MAX) NULL,
+    [specimen_originPathLabDiagnosis]      NVARCHAR (MAX) NULL,
+    [specimen_tempusIcd10Code]             NVARCHAR (MAX) NULL,
+    [specimen_tempusIcdOCodeMorphology]    NVARCHAR (255) NULL,
+    [specimen_tempusIcdOCodeTopography]    NVARCHAR (255) NULL,
+    [specimen_institutionData]             NVARCHAR (MAX) NULL,
+    [specimen_institution_blockId]         NVARCHAR (255) NULL,
+    [specimen_institution_caseId]          NVARCHAR (255) NULL,
+    [specimen_institution_tumorPercentage] NVARCHAR (50)  NULL,
+    [specimen_normalSampleSite]            NVARCHAR (255) NULL,
+    [specimen_notes]                       NVARCHAR (MAX) NULL,
+    [specimen_primarySampleSite]           NVARCHAR (255) NULL,
+    [specimen_receiptDate]                 NVARCHAR (50)  NULL,
+    [specimen_sampleCategory]              NVARCHAR (255) NULL,
+    [specimen_sampleSite]                  NVARCHAR (255) NULL,
+    [ingested_at]                          DATETIME       NULL,
+    [specimen_tempusIcd10Code_count]       INT            NULL
+);
+

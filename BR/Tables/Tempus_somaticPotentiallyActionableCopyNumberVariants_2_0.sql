@@ -1,0 +1,25 @@
+﻿CREATE TABLE [BR].[Tempus_somaticPotentiallyActionableCopyNumberVariants_2_0] (
+    [Filename]           VARCHAR (MAX) NULL,
+    [schemaVersion]      VARCHAR (MAX) NULL,
+    [order_accessionId]  VARCHAR (MAX) NULL,
+    [gene]               VARCHAR (MAX) NULL,
+    [hgncId]             VARCHAR (MAX) NULL,
+    [entrezId]           VARCHAR (MAX) NULL,
+    [display]            VARCHAR (MAX) NULL,
+    [geneDescription]    VARCHAR (MAX) NULL,
+    [variantDescription] VARCHAR (MAX) NULL,
+    [variantType]        VARCHAR (MAX) NULL,
+    [therapy]            VARCHAR (MAX) NULL,
+    [drugClass]          VARCHAR (MAX) NULL,
+    [tissue]             VARCHAR (MAX) NULL,
+    [status]             VARCHAR (MAX) NULL,
+    [evidenceType]       VARCHAR (MAX) NULL,
+    [variant]            VARCHAR (MAX) NULL,
+    [association]        VARCHAR (MAX) NULL,
+    [isOnLabel]          VARCHAR (MAX) NULL,
+    [pubMedId]           VARCHAR (MAX) NULL,
+    [url]                VARCHAR (MAX) NULL,
+    [fdaApproved]        VARCHAR (MAX) NULL,
+    [ingested_at]        DATETIME      NULL
+);
+

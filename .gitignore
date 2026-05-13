@@ -1,0 +1,15 @@
+bin/
+bin/**
+Import Schema Logs
+Import Schema Logs/**
+obj
+obg/**
+Security
+Security/**
+Snapshots
+Snapshots/**
+DevMDW.dbmdl
+DevMDW.jfm
+DevMDW.sqlproj
+DevMDW.sqlproj.user
+

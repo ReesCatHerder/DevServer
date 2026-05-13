@@ -1,0 +1,25 @@
+﻿CREATE TABLE [BR].[Tempus_inheritedRelevantVariants_Historical] (
+    [Filename]             VARCHAR (MAX) NULL,
+    [order_accessionId]    VARCHAR (MAX) NULL,
+    [schema_version]       VARCHAR (MAX) NULL,
+    [ingested_at]          VARCHAR (MAX) NULL,
+    [note]                 VARCHAR (MAX) NULL,
+    [alt]                  VARCHAR (MAX) NULL,
+    [ref]                  VARCHAR (MAX) NULL,
+    [chromosome]           VARCHAR (MAX) NULL,
+    [pos]                  VARCHAR (MAX) NULL,
+    [entrezId]             VARCHAR (MAX) NULL,
+    [gene]                 VARCHAR (MAX) NULL,
+    [geneDescription]      VARCHAR (MAX) NULL,
+    [hgncId]               VARCHAR (MAX) NULL,
+    [transcript]           VARCHAR (MAX) NULL,
+    [mutationEffect]       VARCHAR (MAX) NULL,
+    [clinicalSignificance] VARCHAR (MAX) NULL,
+    [disease]              VARCHAR (MAX) NULL,
+    [display]              VARCHAR (MAX) NULL,
+    [variantDescription]   VARCHAR (MAX) NULL,
+    [HGVS_c]               VARCHAR (MAX) NULL,
+    [HGVS_p]               VARCHAR (MAX) NULL,
+    [HGVS_pFull]           VARCHAR (MAX) NULL
+);
+

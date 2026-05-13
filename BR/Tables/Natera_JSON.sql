@@ -1,0 +1,27 @@
+﻿CREATE TABLE [BR].[Natera_JSON] (
+    [_class]                         VARCHAR (MAX) NULL,
+    [recordId]                       VARCHAR (MAX) NULL,
+    [reportableId]                   VARCHAR (MAX) NULL,
+    [published]                      VARCHAR (MAX) NULL,
+    [dateOfReport]                   VARCHAR (MAX) NULL,
+    [dateOfCollection]               VARCHAR (MAX) NULL,
+    [dateOfReceipt]                  VARCHAR (MAX) NULL,
+    [dateOfService]                  VARCHAR (MAX) NULL,
+    [sampleBarcode]                  VARCHAR (MAX) NULL,
+    [sentOn]                         VARCHAR (MAX) NULL,
+    [documentId]                     VARCHAR (MAX) NULL,
+    [overallResultCode]              VARCHAR (MAX) NULL,
+    [overallResultDisplayName]       VARCHAR (MAX) NULL,
+    [panels]                         VARCHAR (MAX) NULL,
+    [testResults_panelName]          VARCHAR (MAX) NULL,
+    [testResults_resultCode]         VARCHAR (MAX) NULL,
+    [testResults_status]             VARCHAR (MAX) NULL,
+    [historicalMtmValues_date]       VARCHAR (MAX) NULL,
+    [historicalMtmValues_mtm]        VARCHAR (MAX) NULL,
+    [historicalMtmValues_resultCode] VARCHAR (MAX) NULL,
+    [filename]                       VARCHAR (MAX) NULL,
+    [filepath]                       VARCHAR (MAX) NULL,
+    [foldername]                     VARCHAR (MAX) NULL,
+    [load_date]                      DATETIME      NULL
+);
+

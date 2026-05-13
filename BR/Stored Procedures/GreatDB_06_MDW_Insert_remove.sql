@@ -1,0 +1,179 @@
+﻿
+-- =============================================
+-- Author:		<Author,,Name>
+-- Create date: <Create Date,,>
+-- Description:	<Description,,>
+-- =============================================
+CREATE PROCEDURE [BR].[GreatDB_06_MDW_Insert_remove]
+
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+TRUNCATE TABLE Reflab_Staging.dbo.GreatDB
+INSERT INTO Reflab_Staging.dbo.GreatDB
+select * from si.MDW_Std_GreatDB
+--Select DISTINCT
+--'GreatDB '+Coalesce(gt.panelLab,'') as ReferenceLab
+--,CONVERT(Varchar(8), Getdate(),112) as InputFile
+--,appt.apptid as AccessionNumber
+--,appt.apptId as AccessionNumber_txo
+--,NULL as ReportType
+--,NULL as OrderDate
+--,NULL as OrderDate_Txopm
+--,NULL as CollectionDate_normal
+--,appt.apptDateTime as CollectionDate_Tumor
+--,NULL as ReceivedDate_normal
+--,gt.testDate as ReceivedDate_Tumor
+--,appt.riskDataCompleted as approveDate
+--,appt.riskDataCompleted as ReportDate
+--,appt.riskDataCompleted as ApproveOrReportDate_txopm
+--,appt.patientName as PatientFullName_txopm
+--,appt.patientName as PatientFullName
+--,Case when charindex(',',appt.patientName)>0 then left(appt.patientName,charindex(',',appt.patientname)-1) 
+--	  when charindex(' ',appt.patientName)>0 then right(appt.patientName,LEN(appt.PatientName)-charindex(' ',trim(appt.patientname)))
+--	  else appt.patientName
+-- end as PatientLastName
+--,Case when charindex(',',appt.patientName)>0 then right(appt.patientName,len(appt.patientname)-charindex(',',appt.patientName))
+--	  when charindex(' ',trim(appt.patientName))>0 then left(appt.patientName,charindex(' ',trim(appt.patientName)))
+--	  ELSE appt.patientName
+--END as PatientFirstName
+--,NULL as patientMiddleName
+--,appt.unitnum as MRN
+--,Convert(varchar(10),appt.dob,101) as DOB
+--,appt.gender as Gender
+--,RD.disease CancerType_txopm
+--,D.diseaseName as Diagnosis
+--,NULL as DiagnosisCode_txopm
+--,NULL as Lineage
+--,NULL as PrimaryTumorSite
+--,gt.panelName as PanelName
+--,gt.panelName as TestName
+--,case 
+--	when trim(gtg.geneName) like '%STK11%' then 'STK11'
+--	When trim(gtg.geneName) like '%BRCA2%' then 'BRCA2'
+--	WHEN trim(gtg.geneName) like '%TP53%' then 'TP53'
+--	Else gtg.geneName end as Biomarker
+--,BH.Biomarker_HUGO_txopm as Biomarker_Hugo_txopm
+--,BH.BiomarkerType_txopm as Biomarker_type_txopm
+----,Coalesce(gtg.mutationName,gtg.asoMutationName) as RawResult
+--,CASE WHEN GTG.mutationName is not null and gtg.mutationname <> 'NULL' and gtg.mutationName<>'' THEN gtg.mutationName
+--	  WHEN GTG.asoMutationName is not null and gtg.asoMutationName <> 'NULL' and gtg.asoMutationName<>'' then gtg.asoMutationName
+--	  ELSE NULL END as RawResult
+--,Case when GTG.resultSignificance in ('Heterozygous','Likely Pathogenic','Pathogenic') then 'Detected' else 'Not Detected' end  as RawResult_txopm
+--,Case when GTG.resultSignificance in ('Heterozygous','Likely Pathogenic','Pathogenic') then 'Detected' else 'Not Detected' end   as RawResult_Viz_txopm
+--,CASE WHEN GTG.mutationName is not null and gtg.mutationname <> 'NULL' and gtg.mutationName<>'' THEN gtg.mutationName
+--	  WHEN GTG.asoMutationName is not null and gtg.asoMutationName <> 'NULL' and gtg.asoMutationName<>'' then gtg.asoMutationName
+--	  ELSE NULL END  as DNAAlteration
+--,NULL as  DNAAlteration_txopm
+----,Coalesce(gtg.mutationAA,gtg.asomutationAA) as ProteinAlteration
+--,CASE WHEN GTG.mutationAA is not null and gtg.mutationAA <> 'NULL' and gtg.mutationAA<>'' THEN gtg.mutationAA
+--	  WHEN GTG.asomutationAA is not null and gtg.asomutationAA <> 'NULL' and gtg.asomutationAA<>'' then gtg.asomutationAA
+--	  ELSE NULL END as ProteinAlteration
+--,NULL as ProteinAlteration_3lc_txopm
+--,NULL as ProteinAlteration_1LC_txopm
+--,'Germline' as VariantOrigin
+--,COALESCE(gtg.resultSignificance,gtg.asoResultSignificance) as  ClinicalSignificance
+--,NULL as ClinicalTier
+--,NULL as ClinicalTier_LOE
+--,'' as ClinicalSignificance_txopm
+--,NULL as ClinicalTier_txopm
+--,CASE WHEN gtg.allelicState IS NOT NULL and gtg.allelicState <>'' and gtg.allelicState<>'NULL' THEN 'allelicState' else '' END as AdditionalTestResult_1_Measure
+--,CASE WHEN gtg.allelicState='NULL' THEN NULL ELSE gtg.allelicState END as AdditionalTestResult_1_Value
+--,NULL as AdditionalTestResult_2_Measure
+--,NULL as AdditionalTestResult_2_Value
+--,NULL as AdditionalTestResult_3_Measure
+--,NULL as AdditionalTestResult_3_Value
+--,NULL as AdditionalTestResult_4_Measure
+--,NULL as AdditionalTestResult_4_Value
+--,NULL as AdditionalTestResult_5_Measure
+--,NULL as AdditionalTestResult_5_Value
+--,NULL as AdditionalTestResult_6_Measure
+--,NULL as AdditionalTestResult_6_Value
+--,NULL as AdditionalTestResult_7_Measure
+--,NULL as AdditionalTestResult_7_Value
+--,NULL as Interpretation
+--,NULL as VariantType
+--,NULL as VariantType_txopm
+--,NULL as VariantDescription
+--,NULL as VariantDescription_txopm
+--,NULL as ReadDepth
+--,NULL as AlleleFrequency
+--,NULL as StartPosition_txopm
+--,NULL as StopPosition_txopm
+--,NULL as ReferenceAllele
+--,NULL as VariantAllele
+--,NULL as Position
+--,NULL as Exon
+--,NULL as TranscriptID
+--,NULL as Protein_id
+--,Null as Chromosome
+--,NULL as ReferenceGenome
+--,NULL as Methodology
+--,'NGS' as Technology
+--,'NGS' as Technology_txopm
+--,NULL as SpecimenSite_normal
+--,NULL as SpecimenSite_Tumor
+--,NULL as SpecimenType_Normal
+--,NULL as SpecimenType_Tumor
+--,NULL as SpecimenID_Normal
+--,NULL as SpecimenID_Tumor
+--,NULL as OrderingPhysicianNPI
+--,appt.refProviderName as OrderingPhysicianFullName_txopm
+--,appt.refProviderName as OrderingPhysicianFullName
+--,CASE WHEN CHARINDEX(',',Appt.refProviderName)>1 THEN LEFT(appt.refProviderName,CHARINDEX(',',appt.refProviderName)-1) END as OrderingPhysicianLastName
+--,CASE WHEN CHARINDEX(',',Appt.refProviderName)>1 THEN Right(appt.refProviderName,Len(appt.refProviderName)-CHARINDEX(',',appt.refProviderName)) END as orderingPhysicianFirstName
+--,NULL as OrderingPhysicianMiddleName
+--,NULL as referringPhysicianNPI
+--,NULL as ReferringPhysicianFullName_txopm
+--,NULL as ReferringPhysicianFullName
+--,NULL as ReferringPhysicianLastName
+--,NULL as ReferringPhysicianFirstName
+--,NULL as ReferringPhysicianMiddleName
+--,appt.clinicName as LocationName
+--,NULL as LocationZip
+--,NULL as LocationIKM
+--,NULL as BenefitDrugs
+--,NULL as LackofBenefitDrugs
+--,NULL as Notes_txopm
+--,Replace(Case when charindex(',',appt.patientName)>0 then left(appt.patientName,charindex(',',appt.patientname)-1) 
+--	  when charindex(' ',appt.patientName)>0 then right(appt.patientName,LEN(appt.PatientName)-charindex(' ',trim(appt.patientname)))
+--	  else appt.patientName
+-- end+','+
+--Case when charindex(',',appt.patientName)>0 then right(appt.patientName,len(appt.patientname)-charindex(',',appt.patientName))
+--	  when charindex(' ',trim(appt.patientName))>0 then left(appt.patientName,charindex(' ',trim(appt.patientName)))
+--	  ELSE appt.patientName
+--END+'-'+CONVERT(VARCHAR(8),CAST(appt.dob as Date),112),' ','') as PatientKey
+--,REPLACE(Case when charindex(',',appt.patientName)>0 then left(appt.patientName,charindex(',',appt.patientname)-1) 
+--	  when charindex(' ',appt.patientName)>0 then right(appt.patientName,LEN(appt.PatientName)-(charindex(' ',trim(appt.patientname))))
+--	  else appt.patientName
+-- end+','+
+--Case when charindex(',',appt.patientName)>0 then right(appt.patientName,len(appt.patientname)-charindex(',',appt.patientName))
+--	  when charindex(' ',trim(appt.patientName))>0 then left(appt.patientName,charindex(' ',trim(appt.patientName)))
+--	  ELSE appt.patientName
+--END+'-'+CONVERT(VARCHAR(8),CAST(appt.dob as Date),112),' ','') as PatientKeywMiddleName
+--,CONVERT(VARCHAR(8),getdate(),112) as LoadID
+--,CONVERT(VARCHAR(8),Getdate(),112) as Staging_Load_Name
+--,'Great_DB' as Staging_file_Name
+--from si.GreatDB_CompletedAppointment appt
+--INNER JOIN si.GreatDB_GeneticTest GT on appt.apptId=gt.apptId
+--INNER JOIN si.GreatDB_RelativeDisease RD on appt.apptId=RD.apptId
+--INNER JOIN si.GreatDB_GeneticTestGene GTG on GTG.apptId=appt.apptId
+--LEFT JOIN si.GreatDB_Disease D on RD.disease=D.diseaseName
+--LEFT JOIN Green_Hornet.dbo.Biomarker_Hugo_Biomarker_and_Type BH on gtg.geneName=BH.Biomarker
+
+--update Reflab_Staging.dbo.GreatDB
+--set ProteinAlteration_1LC_txopm=
+--replace(case when(ProteinAlteration like '[A-Z][0-9]%[A-Z]' or ProteinAlteration like '[A-Z][0-9]%*')then concat('p.',ProteinAlteration)
+--when(ProteinAlteration like 'p.%')then ProteinAlteration
+--end,'X','*') where ProteinAlteration_1LC_txopm is null
+
+--update Reflab_Staging.dbo.GreatDB
+--set ProteinAlteration_3LC_txopm=
+--Green_Hornet.dbo.Convert_1LC_3LC_Protein_txopm(ProteinAlteration_1LC_txopm)
+--where len(ProteinAlteration_1LC_txopm)<14 --and  Staging_load_date=(select max(Staging_load_date) from Green_Hornet.dbo.Caris_Daily_Refresh) --and  len(ProteinAlteration_3LC_txopm)=0
+
+
+
+END

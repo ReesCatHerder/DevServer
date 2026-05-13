@@ -1,0 +1,28 @@
+﻿CREATE TABLE [BR].[err_Myriad_Precise_Tumor_Variant] (
+    [Myriad_Patient_ID]                    VARCHAR (8000) NULL,
+    [Patient_Sex]                          VARCHAR (8000) NULL,
+    [Patient_First_Name]                   VARCHAR (8000) NULL,
+    [Patient_Last_Name]                    VARCHAR (8000) NULL,
+    [Patient_Date_of_Birth]                VARCHAR (8000) NULL,
+    [Myriad_Test_ID]                       VARCHAR (8000) NULL,
+    [HCP_Assigned_Patient_ID]              VARCHAR (8000) NULL,
+    [Order_Type]                           VARCHAR (8000) NULL,
+    [Order_Subtype]                        VARCHAR (8000) NULL,
+    [Specimen_Collection_Date]             VARCHAR (8000) NULL,
+    [Original_Report_Release_Date]         VARCHAR (8000) NULL,
+    [Order_Created_at_Myriad_Date]         VARCHAR (8000) NULL,
+    [Latest_Report_Release_Date]           VARCHAR (8000) NULL,
+    [Myriad_Accession_ID]                  VARCHAR (8000) NULL,
+    [Precise_Tumor_Reported_Gene_Name]     VARCHAR (8000) NULL,
+    [Precise_Tumor_Reported_Variant_Name]  VARCHAR (8000) NULL,
+    [Precise_Tumor_Reported_Variant_Class] VARCHAR (8000) NULL,
+    [Data_Provided_Date]                   VARCHAR (8000) NULL,
+    [FileName]                             VARCHAR (8000) NULL,
+    [FilePath]                             VARCHAR (8000) NULL,
+    [InfoOrCrit]                           VARCHAR (1)    NOT NULL,
+    [errDescription]                       VARCHAR (100)  NOT NULL,
+    [errdate]                              DATETIME       NOT NULL,
+    [Status]                               VARCHAR (80)   NULL,
+    [ResolvedDate]                         DATETIME       NULL
+);
+

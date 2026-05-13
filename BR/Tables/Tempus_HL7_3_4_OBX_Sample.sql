@@ -1,0 +1,25 @@
+﻿CREATE TABLE [BR].[Tempus_HL7_3_4_OBX_Sample] (
+    [ID]         INT            IDENTITY (1, 1) NOT NULL,
+    [Filename]   NVARCHAR (255) NULL,
+    [Field_1_1]  NVARCHAR (MAX) NULL,
+    [Field_2_1]  NVARCHAR (MAX) NULL,
+    [Field_3_1]  NVARCHAR (MAX) NULL,
+    [Field_3_2]  NVARCHAR (MAX) NULL,
+    [Field_3_3]  NVARCHAR (MAX) NULL,
+    [Field_4_1]  NVARCHAR (MAX) NULL,
+    [Field_5_1]  NVARCHAR (MAX) NULL,
+    [Field_6_1]  NVARCHAR (MAX) NULL,
+    [Field_5_2]  NVARCHAR (MAX) NULL,
+    [Field_5_3]  NVARCHAR (MAX) NULL,
+    [Field_5_4]  NVARCHAR (MAX) NULL,
+    [Field_5_5]  NVARCHAR (MAX) NULL,
+    [Field_7_1]  NVARCHAR (MAX) NULL,
+    [Field_8_1]  NVARCHAR (MAX) NULL,
+    [Field_9_1]  NVARCHAR (MAX) NULL,
+    [Field_10_1] NVARCHAR (MAX) NULL,
+    [Field_11_1] NVARCHAR (MAX) NULL,
+    [MessageID]  NVARCHAR (255) NULL,
+    [OBR_ID]     NVARCHAR (255) NULL,
+    PRIMARY KEY CLUSTERED ([ID] ASC)
+);
+

@@ -1,0 +1,163 @@
+﻿
+CREATE procedure [SI].[CVPToGoldBiomarkersII]  as
+Delete from MDW_Resultant_BiomarkersII where LabTestDataID like 'CVP%'
+Insert into MDW_Resultant_BiomarkersII
+	Select Distinct
+	'CVP' + '-' + cd.[ID] as LabTestDataID,
+	CASE 
+		WHEN [DATAPOINT_NAME] LIKE '%ALK%' THEN 'ALK'
+		WHEN [DATAPOINT_NAME] LIKE '%BRAF%' THEN 'BRAF'
+		WHEN [DATAPOINT_NAME] LIKE '%BRCA1%' THEN 'BRCA1'
+		WHEN [DATAPOINT_NAME] LIKE '%BRCA2%' THEN 'BRCA2'
+		WHEN [DATAPOINT_NAME] LIKE '%CD20%' THEN 'CD20'
+		WHEN [DATAPOINT_NAME] LIKE '%CD30%' THEN 'CD30'
+		WHEN [DATAPOINT_NAME] LIKE '%TP53%' THEN 'TP53'
+		WHEN [DATAPOINT_NAME] LIKE '%EGFR%' THEN 'EGFR'
+		WHEN [DATAPOINT_NAME] LIKE '%ER Status%' THEN 'ER'
+		WHEN [DATAPOINT_NAME] LIKE '%HER%2%' THEN 'HER2'
+		WHEN [DATAPOINT_NAME] LIKE '%(HR)%' THEN 'HR'
+		WHEN [DATAPOINT_NAME] LIKE '%Ki-67%' THEN 'Ki-67'
+		WHEN [DATAPOINT_NAME] LIKE '%KRAS%' THEN 'KRAS'
+		WHEN [DATAPOINT_NAME] LIKE 'MET gene%' THEN 'MET'
+		WHEN [DATAPOINT_NAME] LIKE 'NRAS%' THEN 'NRAS'
+		WHEN [DATAPOINT_NAME] LIKE 'NTRK%' THEN 'NTRK'
+		WHEN [DATAPOINT_NAME] LIKE '%(HRR / HRD)%' THEN 'HRD'
+		WHEN [DATAPOINT_NAME] LIKE '%EGFR%' THEN 'EGFR'
+		WHEN [DATAPOINT_NAME] LIKE '%ER Status%' THEN 'ER'
+		WHEN [DATAPOINT_NAME] LIKE '%PALB2%' THEN 'PALB2'
+		WHEN [DATAPOINT_NAME] LIKE '%PIK3CA%' THEN 'PIK3CA'
+		WHEN [DATAPOINT_NAME] LIKE '%PR status%' THEN 'PR'
+		WHEN [DATAPOINT_NAME] LIKE '%PTEN%' THEN 'PTEN'
+		WHEN [DATAPOINT_NAME] LIKE '%RET%' THEN 'RET'
+		WHEN [DATAPOINT_NAME] LIKE '%ROS1%' THEN 'ROS1'
+		WHEN [DATAPOINT_NAME] LIKE '%PD-L1%' THEN 'PDL1'
+		WHEN [DATAPOINT_NAME] LIKE '%T315I%' THEN 'T315I'
+		WHEN [DATAPOINT_NAME] LIKE '%IDH1%' THEN 'IDH1'
+		WHEN [DATAPOINT_NAME] LIKE '%IGHV%' THEN 'IGHV'
+		WHEN [DATAPOINT_NAME] LIKE '%POLE%' THEN 'POLE'
+		WHEN [DATAPOINT_NAME] LIKE '%T3N0M0%' THEN 'T3N0M0'
+		WHEN [DATAPOINT_NAME] LIKE '%ESR1%' THEN 'ESR1'
+		WHEN [DATAPOINT_NAME] LIKE '%FGFR%' THEN 'FGFR'
+		WHEN [DATAPOINT_NAME] LIKE '%POLD1%' THEN 'POLD1'
+		WHEN [DATAPOINT_NAME] LIKE '%RT-PCR%' THEN 'RT-PCR'
+	END AS Biomarker,
+	HM.Approved_symbol,
+	DATAPOINT_VAL,
+	DATAPOINT_VAL,
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+		'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	'',
+	''
+	from si.[CVP_DATAPOINT_USON] cdu inner join si.[CVP_DECISION_USON] cd on cdu.[DECISION_ID]=cd.id
+	LEFT JOIN HUGO_MASTER HM ON HM.ALIAS=
+	CASE 
+		WHEN [DATAPOINT_NAME] LIKE '%ALK%' THEN 'ALK'
+		WHEN [DATAPOINT_NAME] LIKE '%BRAF%' THEN 'BRAF'
+		WHEN [DATAPOINT_NAME] LIKE '%BRCA1%' THEN 'BRCA1'
+		WHEN [DATAPOINT_NAME] LIKE '%BRCA2%' THEN 'BRCA2'
+		WHEN [DATAPOINT_NAME] LIKE '%CD20%' THEN 'CD20'
+		WHEN [DATAPOINT_NAME] LIKE '%CD30%' THEN 'CD30'
+		WHEN [DATAPOINT_NAME] LIKE '%TP53%' THEN 'TP53'
+		WHEN [DATAPOINT_NAME] LIKE '%EGFR%' THEN 'EGFR'
+		WHEN [DATAPOINT_NAME] LIKE '%ER Status%' THEN 'ER'
+		WHEN [DATAPOINT_NAME] LIKE '%HER%2%' THEN 'HER2'
+		WHEN [DATAPOINT_NAME] LIKE '%(HR)%' THEN 'HR'
+		WHEN [DATAPOINT_NAME] LIKE '%Ki-67%' THEN 'Ki-67'
+		WHEN [DATAPOINT_NAME] LIKE '%KRAS%' THEN 'KRAS'
+		WHEN [DATAPOINT_NAME] LIKE 'MET gene%' THEN 'MET'
+		WHEN [DATAPOINT_NAME] LIKE 'NRAS%' THEN 'NRAS'
+		WHEN [DATAPOINT_NAME] LIKE 'NTRK%' THEN 'NTRK'
+		WHEN [DATAPOINT_NAME] LIKE '%(HRR / HRD)%' THEN 'HRD'
+		WHEN [DATAPOINT_NAME] LIKE '%EGFR%' THEN 'EGFR'
+		WHEN [DATAPOINT_NAME] LIKE '%ER Status%' THEN 'ER'
+		WHEN [DATAPOINT_NAME] LIKE '%PALB2%' THEN 'PALB2'
+		WHEN [DATAPOINT_NAME] LIKE '%PIK3CA%' THEN 'PIK3CA'
+		WHEN [DATAPOINT_NAME] LIKE '%PR status%' THEN 'PR'
+		WHEN [DATAPOINT_NAME] LIKE '%PTEN%' THEN 'PTEN'
+		WHEN [DATAPOINT_NAME] LIKE '%RET%' THEN 'RET'
+		WHEN [DATAPOINT_NAME] LIKE '%ROS1%' THEN 'ROS1'
+		WHEN [DATAPOINT_NAME] LIKE '%PD-L1%' THEN 'PDL1'
+		WHEN [DATAPOINT_NAME] LIKE '%T315I%' THEN 'T315I'
+		WHEN [DATAPOINT_NAME] LIKE '%IDH1%' THEN 'IDH1'
+		WHEN [DATAPOINT_NAME] LIKE '%IGHV%' THEN 'IGHV'
+		WHEN [DATAPOINT_NAME] LIKE '%POLE%' THEN 'POLE'
+		WHEN [DATAPOINT_NAME] LIKE '%T3N0M0%' THEN 'T3N0M0'
+		WHEN [DATAPOINT_NAME] LIKE '%ESR1%' THEN 'ESR1'
+		WHEN [DATAPOINT_NAME] LIKE '%FGFR%' THEN 'FGFR'
+		WHEN [DATAPOINT_NAME] LIKE '%POLD1%' THEN 'POLD1'
+		WHEN [DATAPOINT_NAME] LIKE '%RT-PCR%' THEN 'RT-PCR'
+	END
+	where
+	[DATAPOINT_NAME] in ('ALK testing result','BRAF status','BRCA1 mutation status',
+'BRCA2 mutation status','CD20 status','CD30 status',
+'Classical TP53 status','EGFR testing result','ER status',
+'ERBB2 (HER2) mutation testing result','HER 2/neu results',
+'HER2/neu (IHC) results','HER2/neu (ISH) results',
+'HER2/neu results','Homologous recombination (HR) status',
+'Ki-67 Status','KRAS status','KRAS test results',
+'MET gene status','NRAS test results','NTRK Gene Fusion Status',
+'Other Homologous Recombination Repair (HRR / HRD) mutation status',
+'PALB2 status','PIK3CA gene status','PR status',
+'PTEN gene status', 'RET gene fusion status',
+'ROS1 gene rearrangement testing result','Specify PD-L1 positive status',
+'T315I mutation status','IDH1 gene mutation','IGHV Expression','POLE test status',
+'T3N0M0 characteristics','Folate receptor alpha (FOLR1) expression') or [DATAPOINT_NAME] like 'her%2%' or [DATAPOINT_NAME] like 'ESR1%'
+or [DATAPOINT_NAME] like 'EGFR%' or [DATAPOINT_NAME] like 'FGFR%'
+or [DATAPOINT_NAME] like '%HRR / HRD%' or [DATAPOINT_NAME] like '%KRAS%'
+or [DATAPOINT_NAME] like '%PD-L1%' or [DATAPOINT_NAME] like '%POLD1%'
+or [DATAPOINT_NAME] like '%RT-PCR%'
+
+
+
+
+
+ 
+
